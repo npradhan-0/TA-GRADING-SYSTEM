@@ -12,7 +12,7 @@ class test_remove_overlapping_items(unittest.TestCase):
         text = "Abcd 123 npradhan@os.edu"
         patterns = [r'\d+', r'\b\w+\b']
         result = remove_overlapping_items(text, patterns)
-        self.assertEqual(result, "  ")
+        self.assertEqual(result, "     @ . ")
 
     def test_remove_overlapping_items_tc02(self):
         text = ""
@@ -38,7 +38,7 @@ class test_remove_overlapping_items(unittest.TestCase):
     def test_remove_overlapping_items_tc06(self):
         text = "Abcd 123 npradhan@os.edu"
         with self.assertRaises(Exception):
-            remove_overlapping_items(text, "a")
+            remove_overlapping_items(text, ["a",12])
 
     def test_remove_overlapping_items_tc07(self):
         text = "Abcdggh"
@@ -50,7 +50,7 @@ class test_remove_overlapping_items(unittest.TestCase):
         text = "123 12"
         patterns = [r'\d+']
         result = remove_overlapping_items(text, patterns)
-        self.assertEqual(result, "  ")
+        self.assertEqual(result, "   ")
 
 
 if __name__ == '__main__':

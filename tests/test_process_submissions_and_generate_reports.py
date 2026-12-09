@@ -45,6 +45,20 @@ class test_process_submissions_and_generate_reports(unittest.TestCase):
     def test_process_submissions_and_generate_reports_tc04(self):
         process_submissions_and_generate_reports("{abx")
         self.assertEqual(len(os.listdir("reports")), 0)
+    
+    def test_process_submissions_and_generate_reports_cftc01(self):
+        shutil.rmtree("reports")
+        with open("submissions/submission_student_123.txt", "w") as f:
+            f.write("27")
+        process_submissions_and_generate_reports({"123": "s1@os.edu"})
+        self.assertEqual(os.path.exists("reports"), True)
+        self.assertEqual(os.path.exists("reports/report_student_123.html"), True)
+
+    def test_process_submissions_and_generate_reports_cftc02(self):
+        process_submissions_and_generate_reports({"123": "s1@os.edu"})
+        self.assertEqual(os.path.exists("reports"), True)
+        self.assertEqual(os.path.exists("reports/report_student_123.html"), False)
+
 
 
 if __name__ == '__main__':

@@ -7,7 +7,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from main import extract_unique_items
 
 
-class TestExtractUniqueItems(unittest.TestCase):
+class test_extract_unique_items(unittest.TestCase):
 
     def test_extract_unique_items_tc01(self):
         result = extract_unique_items("Cat dog bird", r'\b\w+\b')

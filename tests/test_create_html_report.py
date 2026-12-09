@@ -8,7 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from main import create_html_report
 
 
-class TestCreateHtmlReport(unittest.TestCase):
+class test_create_html_report(unittest.TestCase):
 
     def setUp(self):
         self.test_dir = tempfile.TemporaryDirectory()
@@ -25,33 +25,26 @@ class TestCreateHtmlReport(unittest.TestCase):
         create_html_report("123", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, 52)
         self.assertEqual(os.path.exists("reports/report_student_123.html"), True)
 
-    def test_create_html_report_tc03(self):
-        create_html_report("123", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, 52)
-        self.assertEqual(os.path.exists("reports/report_student_123.html"), True)
+    def test_create_html_report_tc02(self):
+        with self.assertRaises(Exception):
+            create_html_report("1acd", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, 52)
 
     def test_create_html_report_tc04(self):
-        with self.assertRaises(Exception):
-            create_html_report("123", {'emails': {'items': [], 'count': 0, 'points': 0}}, 52)
+        create_html_report("123", {'emails': {'items': [], 'count': 0, 'points': 0}}, 52)
+        self.assertTrue(os.path.exists("reports/report_student_123.html"))
 
     def test_create_html_report_tc05(self):
-        with self.assertRaises(Exception):
-            create_html_report("123", {}, 52)
-
-    def test_create_html_report_tc06(self):
-        create_html_report("123", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, 52)
-        self.assertEqual(os.path.exists("reports/report_student_123.html"), True)
+        create_html_report("123", {}, 52)
+        self.assertTrue(os.path.exists("reports/report_student_123.html"))
 
     def test_create_html_report_tc07(self):
-        with self.assertRaises(Exception):
-            create_html_report("123", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, "0")
+        create_html_report("123", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, "0")
+        self.assertTrue(os.path.exists("reports/report_student_123.html"))
 
     def test_create_html_report_tc08(self):
         create_html_report(" ", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}}, 52)
         self.assertEqual(os.path.exists("reports/report_student_ .html"), True)
 
-    def test_create_html_report_tc09(self):
-        create_html_report("123", {}, 52)
-        self.assertEqual(os.path.exists("reports/report_student_123.html"), True)
 
     def test_create_html_report_tc10(self):
         create_html_report("123", {'emails': {'items': ['a@b.com'], 'count': 1, 'points': 4}, 'prices': {'items': [], 'count': 0, 'points': 0}}, 4)

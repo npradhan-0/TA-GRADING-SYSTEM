@@ -1,6 +1,7 @@
 import sys
 import os
 import unittest
+import tempfile
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -10,6 +11,10 @@ from main import load_roster
 class test_load_roster(unittest.TestCase):
 
     def setUp(self):
+        self.test_dir = tempfile.TemporaryDirectory()
+        self.original_dir = os.getcwd()
+        os.chdir(self.test_dir.name)
+
         with open("Roster.csv", "w") as f:
             f.write("Student ID,Email address\n123,s1@oswego.edu\n234,s2@oswego.edu\n")
 
@@ -17,11 +22,8 @@ class test_load_roster(unittest.TestCase):
             f.write("")
 
     def tearDown(self):
-        if os.path.exists("Roster.csv"):
-            os.remove("Roster.csv")
-
-        if os.path.exists("empty.csv"):
-            os.remove("empty.csv")
+        os.chdir(self.original_dir)
+        self.test_dir.cleanup()
 
     def test_load_roster_tc01(self):
         result = load_roster("abc.csv")

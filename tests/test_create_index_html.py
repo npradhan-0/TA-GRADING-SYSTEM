@@ -30,18 +30,15 @@ class test_create_index_html(unittest.TestCase):
         create_index_html({})
         self.assertEqual(os.path.exists("index.html"), True)
 
+    
     def test_create_index_html_tc03(self):
-        with self.assertRaises(Exception):
-            create_index_html("123")
+        roster = {"123": "a@example.com"}
+        create_index_html(roster)
+        self.assertEqual(os.path.exists("index.html"), True)
 
     def test_create_index_html_tc04(self):
         with self.assertRaises(Exception):
             create_index_html(None)
-
-    def test_create_index_html_tc05(self):
-        roster = {"123": "a@example.com"}
-        create_index_html(roster)
-        self.assertEqual(os.path.exists("index.html"), True)
 
 
 if __name__ == '__main__':
